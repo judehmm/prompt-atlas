@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Home } from "@/components/site/Home";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Prompt Library — Free AI Prompts & Skills in English and Arabic" },
+      { name: "description", content: "Discover free, high-quality AI prompts for images, video, design, websites, content and business — plus practical step-by-step AI skills." },
+      { property: "og:title", content: "Prompt Library — Create Better with the Right Prompt" },
+      { property: "og:description", content: "A free bilingual library of AI prompts and practical skills." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Content lives in src/data/content.ts as bilingual `{ en, ar }` records shaped like future Supabase rows; UI never hardcodes content. Why: swap to database later without touching components.
+- UI strings live in src/lib/i18n.tsx; `useI18n()` sets `<html dir/lang>`. Use logical classes (ms/me/start/end) so RTL works.
+- Favorites are in localStorage (src/lib/favorites.ts) until accounts exist.
