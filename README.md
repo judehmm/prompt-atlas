@@ -1,6 +1,6 @@
 # Prompt Atlas
 
-Build a premium, world-class bilingual AI Prompt Library website.
+Build a premium, world-class bilingual AI prompt library and learning platform.
 
 PROJECT PURPOSE:
 Create a professional platform where anyone can discover, learn, and use high-quality AI prompts to create images, videos, designs, websites, content, and business projects.
@@ -31,7 +31,7 @@ HOMEPAGE STRUCTURE:
 
 1. NAVIGATION:
 
-* Elegant text-based brand logo (temporary name: PROMPT LIBRARY).
+* Distinctive Prompt Atlas wordmark and compass-inspired mark.
 * Explore.
 * Categories.
 * Latest Prompts.

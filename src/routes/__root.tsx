@@ -17,7 +17,16 @@ import { Header, Footer } from "@/components/site/Header";
 
 function NotFoundComponent() {
   const { t } = useI18n();
-  return <main id="main" className="page-width section-space min-h-[65vh] text-center"><p className="eyebrow mb-5">404</p><h1 className="font-display text-4xl text-deep">{t("notFound")}</h1><p className="mt-5 text-sm text-muted-foreground">{t("notFoundText")}</p><Link to="/" className="btn-primary mt-7">{t("home")}</Link></main>;
+  return (
+    <main id="main" className="page-width section-space min-h-[65vh] text-center">
+      <p className="eyebrow mb-5">404</p>
+      <h1 className="font-display text-4xl text-deep">{t("notFound")}</h1>
+      <p className="mt-5 text-sm text-muted-foreground">{t("notFoundText")}</p>
+      <Link to="/" className="btn-primary mt-7">
+        {t("home")}
+      </Link>
+    </main>
+  );
 }
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
@@ -31,12 +40,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          {t("errorTitle")}
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("errorText")}
-        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("errorTitle")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("errorText")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -67,10 +72,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Prompt Library" },
-      { name: "description", content: "A free bilingual library of AI prompts and practical AI skills." },
-      { property: "og:title", content: "Prompt Library" },
-      { property: "og:description", content: "A free bilingual library of AI prompts and practical AI skills." },
+      { title: "Prompt Atlas" },
+      {
+        name: "description",
+        content: "A free bilingual library of AI prompts and practical AI skills.",
+      },
+      { property: "og:title", content: "Prompt Atlas" },
+      {
+        property: "og:description",
+        content: "A free bilingual library of AI prompts and practical AI skills.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -82,7 +93,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -119,6 +133,18 @@ function RootComponent() {
 }
 
 function SiteLayout() {
-  const {t}=useI18n();
-  return <div id="top" className="min-h-screen overflow-x-clip bg-background"><a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-4">{t("skip")}</a><Header/><Outlet/><Footer/></div>;
+  const { t } = useI18n();
+  return (
+    <div id="top" className="min-h-screen overflow-x-clip bg-background">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-card focus:p-4"
+      >
+        {t("skip")}
+      </a>
+      <Header />
+      <Outlet />
+      <Footer />
+    </div>
+  );
 }
