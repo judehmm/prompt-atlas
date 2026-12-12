@@ -3,12 +3,14 @@ import type { Lang, L } from "@/data/content";
 
 const dict = {
   heroEyebrow: {
-    en: "A little direction. A world of possibility.",
-    ar: "توجيه بسيط، وعالم من الإمكانيات.",
+    en: "Your next idea is one good prompt away",
+    ar: "فكرتك التالية تبدأ ببرومبت واحد",
   },
-  heroFirst: { en: "Better Prompts.", ar: "برومبتات أفضل،" },
-  heroSecond: { en: "Better Possibilities.", ar: "وإمكانيات بلا حدود." },
+  heroFirst: { en: "Find your prompt.", ar: "اعثر على برومبتك." },
+  heroSecond: { en: "Make something vivid.", ar: "واصنع شيئًا مميزًا." },
   exploreSkills: { en: "Explore Skills", ar: "استكشف المهارات" },
+  promptOfMoment: { en: "A prompt to try now", ar: "برومبت يستحق التجربة" },
+  promptPreview: { en: "PROMPT PREVIEW", ar: "لمحة من البرومبت" },
   discover: { en: "Discover", ar: "اكتشف" },
   learn: { en: "Learn", ar: "تعلّم" },
   apply: { en: "Apply", ar: "طبّق" },
@@ -112,8 +114,8 @@ const dict = {
     ar: "برومبتات أفضل، وإمكانيات بلا حدود.",
   },
   heroSub: {
-    en: "Discover powerful AI prompts, master creative skills, and transform your ideas into extraordinary results.",
-    ar: "اكتشف برومبتات الذكاء الاصطناعي، وتعلّم مهارات إبداعية، وحوّل أفكارك إلى نتائج مميزة.",
+    en: "Copy-ready prompts for images, video, design, work and wild ideas. Pick a starting point, make it yours, and see where it takes you.",
+    ar: "برومبتات جاهزة للصور والفيديو والتصميم والعمل وأفكارك المجنونة. اختر نقطة البداية، أضف لمستك، وانطلق.",
   },
   searchPh: {
     en: "Search prompts, e.g. product photo, landing page…",
@@ -128,13 +130,13 @@ const dict = {
   freeShort: { en: "100% free", ar: "مجاني بالكامل" },
   initial: { en: "Initial", ar: "الأصل" },
   improved: { en: "Improved", ar: "بعد التحسين" },
-  catEyebrow: { en: "Explore categories", ar: "استكشف التصنيفات" },
+  catEyebrow: { en: "Choose your creative lane", ar: "اختر مسارك الإبداعي" },
   catTitle: {
-    en: "Find prompts for what you want to make",
-    ar: "اعثر على البرومبت المناسب لما تريد صنعه",
+    en: "One library. Many ways to make something great.",
+    ar: "مكتبة واحدة، ومسارات كثيرة لصنع شيء رائع.",
   },
-  featEyebrow: { en: "Featured", ar: "مختارات" },
-  featTitle: { en: "Hand-picked prompts to start with", ar: "برومبتات مختارة لتبدأ بها" },
+  featEyebrow: { en: "The prompt shelf", ar: "رفّ البرومبتات" },
+  featTitle: { en: "Less scrolling. More making.", ar: "تصفّح أقل، وابدأ بصنع المزيد." },
   view: { en: "View Prompt", ar: "عرض البرومبت" },
   copy: { en: "Copy", ar: "نسخ" },
   copied: { en: "Copied", ar: "تم النسخ" },
@@ -151,7 +153,7 @@ const dict = {
   skillsEyebrow: { en: "Learn", ar: "تعلّم" },
   skillsTitle: { en: "Practical skills, step by step", ar: "مهارات عملية خطوة بخطوة" },
   min: { en: "min read", ar: "دقائق قراءة" },
-  latestEyebrow: { en: "Recently added", ar: "أضيف حديثًا" },
+  latestEyebrow: { en: "Freshly added to the shelf", ar: "وصلت حديثًا إلى المكتبة" },
   results: { en: "Results for", ar: "نتائج البحث عن" },
   noResults: {
     en: "No prompts match yet. Try another word or category.",
