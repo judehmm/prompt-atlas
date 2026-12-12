@@ -33,3 +33,8 @@ use the editor.
 - Content lives in src/data/content.ts as bilingual `{ en, ar }` records shaped like future Supabase rows; UI never hardcodes content. Why: swap to database later without touching components.
 - UI strings live in src/lib/i18n.tsx; `useI18n()` sets `<html dir/lang>`. Use logical classes (ms/me/start/end) so RTL works.
 - Favorites are in localStorage (src/lib/favorites.ts) until accounts exist.
+
+- Shared site navigation and footer wrap the Outlet in the root layout; content routes render their own main. Why: keep navigation consistent on all pages.
+- Library search and filters live in /explore URL parameters and use the content query helpers. Why: make filtered views shareable without duplicate data.
+- Prompt and skill detail routes use stable content IDs and reject unknown IDs as not found. Why: keep deep links reliable.
+- Mark AI-edit examples as demonstrations, and unverified previews as illustrative. Why: avoid claiming reproducible output or unverified provenance.

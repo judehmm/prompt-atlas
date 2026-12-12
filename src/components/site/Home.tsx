@@ -1,244 +1,42 @@
-import { useMemo, useState, type ReactNode } from "react";
-import { ArrowRight, Clock, Search, Sparkles, X } from "lucide-react";
-import { categories, prompts, showcasePrompt, tools, tutorials, type CategoryKey } from "@/data/content";
+import { useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Search, MoveUpRight, Check, Quote } from "lucide-react";
+import { prompts, skills, tools, getSkill, searchPrompts } from "@/data/content";
 import { useI18n } from "@/lib/i18n";
 import { useFavorites } from "@/lib/favorites";
-import { cn } from "@/lib/utils";
-import { Header, Logo, navItems } from "./Header";
-import { CategoryIcon } from "./icons";
-import { PromptCard, useCopy } from "./PromptCard";
+import { PromptCard, CopyButton } from "./PromptCard";
 import { CompareSlider } from "./BeforeAfter";
-
-function SectionHead({ eyebrow, title, children }: { eyebrow: string; title: string; children?: ReactNode }) {
-  return (
-    <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-      <div className="max-w-2xl">
-        <p className="mb-3 text-xs font-medium tracking-[0.2em] text-primary uppercase">{eyebrow}</p>
-        <h2 className="font-display text-3xl leading-tight text-foreground md:text-[2.6rem]">{title}</h2>
-      </div>
-      {children}
-    </div>
-  );
-}
+import { SectionHead, CategoryGrid, SkillCard } from "./Sections";
 
 export function Home() {
-  const { t, pick } = useI18n();
-  const fav = useFavorites();
-  const [q, setQ] = useState("");
-  const [cat, setCat] = useState<CategoryKey | null>(null);
-  const { done, copy } = useCopy();
-
-  const latest = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return [...prompts]
-      .sort((a, b) => b.addedAt.localeCompare(a.addedAt))
-      .filter((p) => !cat || p.category === cat)
-      .filter((p) => !s || [p.title.en, p.title.ar, p.description.en, p.description.ar, p.tool, p.prompt].some((x) => x.toLowerCase().includes(s)));
-  }, [q, cat]);
-
-  const goLatest = () => document.getElementById("latest")?.scrollIntoView({ behavior: "smooth" });
-  const favorites = prompts.filter((p) => fav.has(p.id));
-
-  return (
-    <div id="top" className="min-h-screen overflow-x-clip bg-background">
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-3">Skip</a>
-      <Header />
-      <main id="main">
-        {/* Hero */}
-        <section className="relative overflow-hidden">
-          <div className="hero-wash pointer-events-none absolute inset-0" />
-          <div className="relative mx-auto grid max-w-7xl gap-14 px-5 pt-16 pb-20 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:px-8 lg:pt-24 lg:pb-28">
-            <div>
-              <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs text-muted-foreground">
-                <Sparkles className="size-3.5 text-primary" /> {t("free")}
-              </p>
-              <h1 className="font-display text-[2.6rem] leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-[4.2rem]">{t("heroTitle")}</h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{t("heroSub")}</p>
-              <form role="search" onSubmit={(e) => { e.preventDefault(); goLatest(); }}
-                className="mt-9 flex max-w-xl items-center gap-2 rounded-full border border-border bg-card p-1.5 shadow-soft focus-within:ring-3 focus-within:ring-ring/40">
-                <Search className="ms-3 size-5 shrink-0 text-muted-foreground" />
-                <label htmlFor="q" className="sr-only">{t("search")}</label>
-                <input id="q" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("searchPh")}
-                  className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-foreground outline-hidden placeholder:text-muted-foreground" />
-                <button type="submit" className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90">{t("search")}</button>
-              </form>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <a href="#featured" className="inline-flex items-center gap-2 rounded-full border border-foreground/80 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground hover:text-background">
-                  {t("exploreLib")} <ArrowRight className="size-4 rtl:-scale-x-100" />
-                </a>
-                <span className="text-sm text-muted-foreground">{t("freeShort")} · EN / عربي</span>
-              </div>
-            </div>
-            <figure className="relative">
-              <CompareSlider eager />
-              <figcaption className="mt-4 flex items-start gap-3 rounded-xl border border-border bg-card/80 p-4 text-sm text-muted-foreground backdrop-blur-sm">
-                <span className="mt-0.5 shrink-0 text-xs font-medium tracking-widest text-primary uppercase">{t("promptUsed")}</span>
-                <span dir="ltr" className="line-clamp-2 text-start font-mono text-xs">{showcasePrompt}</span>
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        {/* Categories */}
-        <section id="categories" className="scroll-mt-20 border-t border-border/70 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <SectionHead eyebrow={t("catEyebrow")} title={t("catTitle")} />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-              {categories.map((c, i) => (
-                <button key={c.key} onClick={() => { setCat(c.key); goLatest(); }}
-                  className="group flex flex-col items-start rounded-2xl border border-border bg-card p-6 text-start shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lift">
-                  <span className={cn("mb-6 grid size-12 place-items-center rounded-xl", i % 2 ? "bg-ice text-ice-foreground" : "bg-accent text-accent-foreground")}>
-                    <CategoryIcon k={c.key} className="size-6" />
-                  </span>
-                  <span className="font-display text-lg leading-snug text-foreground">{pick(c.name)}</span>
-                  <span className="mt-2 text-sm leading-relaxed text-muted-foreground">{pick(c.description)}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Featured */}
-        <section id="featured" className="scroll-mt-20 bg-secondary/60 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <SectionHead eyebrow={t("featEyebrow")} title={t("featTitle")} />
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {prompts.filter((p) => p.featured).map((p) => (
-                <PromptCard key={p.id} p={p} fav={fav.has(p.id)} onFav={() => fav.toggle(p.id)} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Before & After */}
-        <section className="py-20 lg:py-28">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_1.2fr] lg:items-center lg:px-8">
-            <div>
-              <p className="mb-3 text-xs font-medium tracking-[0.2em] text-primary uppercase">{t("baEyebrow")}</p>
-              <h2 className="font-display text-3xl leading-tight text-foreground md:text-[2.6rem]">{t("baTitle")}</h2>
-              <p className="mt-5 text-base leading-relaxed text-muted-foreground">{t("baText")}</p>
-              <div className="mt-8 rounded-2xl border border-border bg-card p-5 shadow-soft">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="text-xs font-medium tracking-widest text-muted-foreground uppercase">{t("promptUsed")}</span>
-                  <button onClick={() => copy(showcasePrompt)} className="rounded-full border border-border px-3 py-1 text-xs hover:bg-secondary">{done ? t("copied") : t("copy")}</button>
-                </div>
-                <p dir="ltr" className="text-start font-mono text-[13px] leading-relaxed text-foreground">{showcasePrompt}</p>
-              </div>
-            </div>
-            <CompareSlider />
-          </div>
-        </section>
-
-        {/* Skills */}
-        <section id="skills" className="scroll-mt-20 border-t border-border/70 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <SectionHead eyebrow={t("skillsEyebrow")} title={t("skillsTitle")} />
-            <div className="grid gap-6 md:grid-cols-3">
-              {tutorials.map((tu) => (
-                <article key={tu.id} className="flex flex-col rounded-2xl border border-border bg-card p-7 shadow-soft">
-                  <div className="mb-6 flex items-center justify-between text-xs text-muted-foreground">
-                    <span className="rounded-full bg-ice px-2.5 py-1 font-medium text-ice-foreground">{t(tu.level)}</span>
-                    <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5" />{tu.minutes} {t("min")}</span>
-                  </div>
-                  <h3 className="font-display text-2xl leading-snug text-foreground">{pick(tu.title)}</h3>
-                  <ol className="mt-6 space-y-4">
-                    {tu.steps.map((s, i) => (
-                      <li key={i} className="flex items-center gap-4 text-sm text-foreground">
-                        <span className="grid size-7 shrink-0 place-items-center rounded-full border border-border font-display text-sm text-primary">{i + 1}</span>
-                        {pick(s)}
-                      </li>
-                    ))}
-                  </ol>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Latest */}
-        <section id="latest" className="scroll-mt-20 bg-secondary/60 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <SectionHead eyebrow={t("latestEyebrow")} title={q ? `${t("results")} “${q}”` : t("latest")}>
-              {(q || cat) && (
-                <button onClick={() => { setQ(""); setCat(null); }} className="inline-flex items-center gap-1.5 self-start rounded-full border border-border bg-card px-4 py-2 text-sm hover:bg-secondary">
-                  <X className="size-4" />{t("clear")}
-                </button>
-              )}
-            </SectionHead>
-            <div className="-mx-5 mb-8 flex gap-2 overflow-x-auto px-5 pb-1" role="tablist" aria-label={t("categories")}>
-              {[null, ...categories.map((c) => c.key)].map((k) => {
-                const c = categories.find((x) => x.key === k);
-                return (
-                  <button key={k ?? "all"} role="tab" aria-selected={cat === k} onClick={() => setCat(k)}
-                    className={cn("shrink-0 rounded-full border px-4 py-2 text-sm transition-colors", cat === k ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground")}>
-                    {c ? pick(c.name) : t("all")}
-                  </button>
-                );
-              })}
-            </div>
-            {latest.length ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {latest.map((p) => <PromptCard key={p.id} p={p} compact fav={fav.has(p.id)} onFav={() => fav.toggle(p.id)} />)}
-              </div>
-            ) : (
-              <p className="rounded-2xl border border-dashed border-border bg-card p-10 text-center text-muted-foreground">{t("noResults")}</p>
-            )}
-          </div>
-        </section>
-
-        {/* Favorites */}
-        <section id="favorites" className="scroll-mt-20 py-20">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <SectionHead eyebrow={t("favorites")} title={t("favorites")} />
-            {favorites.length ? (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {favorites.map((p) => <PromptCard key={p.id} p={p} compact fav onFav={() => fav.toggle(p.id)} />)}
-              </div>
-            ) : (
-              <p className="rounded-2xl border border-dashed border-border p-10 text-center text-muted-foreground">{t("favEmpty")}</p>
-            )}
-          </div>
-        </section>
-
-        {/* Tools */}
-        <section className="border-t border-border/70 py-20 lg:py-28">
-          <div className="mx-auto max-w-7xl px-5 lg:px-8">
-            <SectionHead eyebrow={t("toolsEyebrow")} title={t("toolsTitle")} />
-            <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4">
-              {tools.map((tl) => (
-                <li key={tl.name} className="bg-card p-6">
-                  <p className="font-display text-2xl text-foreground">{tl.name}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{tl.maker}</p>
-                  <p className="mt-4 text-sm text-foreground/80">{pick(tl.use)}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      </main>
-
-      <footer className="border-t border-border bg-card">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[1.4fr_1fr_1.4fr_1fr] lg:px-8">
-          <div>
-            <Logo />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">{t("footerText")}</p>
-            <p className="mt-5 inline-flex rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">{t("free")}</p>
-          </div>
-          <FooterCol title={t("navigate")}>{navItems.map((n) => <a key={n.href} href={n.href}>{t(n.key)}</a>)}</FooterCol>
-          <FooterCol title={t("categories")} grid>{categories.map((c) => <button key={c.key} className="text-start" onClick={() => { setCat(c.key); goLatest(); }}>{pick(c.name)}</button>)}</FooterCol>
-          <FooterCol title="Prompt Library"><a href="#top">{t("about")}</a><a href="mailto:hello@promptlibrary.example">{t("contact")}</a></FooterCol>
-        </div>
-        <div className="border-t border-border py-6 text-center text-xs text-muted-foreground">© 2026 Prompt Library · {t("freeShort")}</div>
-      </footer>
-    </div>
-  );
-}
-
-function FooterCol({ title, children, grid }: { title: string; children: ReactNode; grid?: boolean }) {
-  return (
-    <div>
-      <p className="mb-4 text-xs font-medium tracking-widest text-foreground uppercase">{title}</p>
-      <div className={cn("flex flex-col gap-2.5 text-sm text-muted-foreground [&>*:hover]:text-foreground", grid && "grid grid-cols-1")}>{children}</div>
-    </div>
-  );
+  const { t, pick } = useI18n(); const fav = useFavorites(); const [q,setQ] = useState(""); const navigate=useNavigate();
+  const showcase = prompts.find(p => p.transformation)!; const pair = showcase.transformation!; const skill=getSkill(showcase.skill);
+  const featured=prompts.filter(p=>p.featured).slice(0,4); const latest=searchPrompts({}).slice(0,3); const saved=prompts.filter(p=>fav.has(p.id));
+  return <main id="main">
+    <section className="page-width grid items-center gap-10 pt-12 pb-14 lg:grid-cols-[1fr_1fr] lg:gap-12 lg:pt-16 lg:pb-20">
+      <div className="relative z-10"><p className="eyebrow mb-6 flex items-center gap-2"><span className="size-1.5 rounded-full bg-primary"/>{t("heroEyebrow")}</p>
+        <h1 className="font-display text-[43px] leading-[1.08] tracking-[-.065em] text-deep sm:text-[58px] xl:text-[67px]"><span className="block">{t("heroFirst")}</span><span className="mt-2 block text-primary">{t("heroSecond")}</span></h1>
+        <p className="mt-6 max-w-lg text-[15px] leading-7 text-muted-foreground">{t("heroSub")}</p>
+        <form role="search" onSubmit={e=>{e.preventDefault();navigate({to:"/explore",search:q.trim()?{q:q.trim()}:{} });}} className="mt-7 flex max-w-lg items-center gap-3 rounded-md border border-deep/20 bg-card p-2 focus-within:ring-2 focus-within:ring-primary/25"><Search className="ms-2 size-[18px] shrink-0 text-primary"/><label className="sr-only" htmlFor="hero-search">{t("search")}</label><input id="hero-search" value={q} onChange={e=>setQ(e.target.value)} placeholder={t("searchPh")} className="min-w-0 flex-1 bg-transparent text-xs outline-hidden placeholder:text-muted-foreground"/><button type="submit" aria-label={t("search")} className="grid size-10 shrink-0 place-items-center rounded bg-deep text-deep-foreground"><ArrowRight className="size-4 rtl:-scale-x-100"/></button></form>
+        <div className="mt-5 flex flex-wrap gap-3"><Link to="/explore" className="btn-primary">{t("exploreLib")}<ArrowUpRight className="size-4 rtl:-scale-x-100"/></Link><Link to="/skills" className="btn-outline border-deep/25">{t("exploreSkills")}<ArrowRight className="size-4 rtl:-scale-x-100"/></Link></div>
+        <p className="mt-5 flex items-center gap-2 text-[10px] text-muted-foreground"><Check className="size-3 text-primary"/>{t("free")}</p>
+      </div>
+      <figure className="relative mx-auto w-full max-w-xl pt-8 pb-12">
+        <div className="absolute inset-x-5 top-1 bottom-14 rounded-lg border border-deep/10 bg-secondary/75"/>
+        <div className="relative ms-[23%] overflow-hidden rounded-lg border-[6px] border-card bg-secondary shadow-lift"><img src={pair.after} alt={pick(showcase.title)} width={960} height={720} fetchPriority="high" loading="eager" className="aspect-[4/3] w-full object-cover"/><div className="absolute end-3 top-3 rounded bg-deep px-3 py-1.5 text-[10px] text-deep-foreground">{t("result")}</div></div>
+        <div className="absolute start-0 top-4 w-[35%] -rotate-6 overflow-hidden rounded-md border-[5px] border-card bg-card shadow-lift rtl:rotate-6"><img src={pair.before} alt={t("initial")} width={960} height={720} loading="eager" className="aspect-[4/3] w-full object-cover"/><p className="py-2 text-center text-[9px] font-medium text-deep">{t("idea")}</p></div>
+        <MoveUpRight className="absolute start-[9%] top-[49%] size-14 text-primary rtl:-scale-x-100" strokeWidth={1}/>
+        <div className="relative -mt-8 me-10 ms-[12%] rounded-md border border-deep/15 bg-card p-4 shadow-soft"><div className="mb-2 flex items-center gap-2 text-[9px] font-semibold tracking-widest text-primary uppercase"><Quote className="size-3"/>{t("promptUsed")}</div><p dir="ltr" className="line-clamp-2 text-start font-mono text-[10px] leading-5 text-foreground">{pair.promptUsed}</p></div>
+        <figcaption className="absolute bottom-3 start-0 end-0 text-center text-[9px] text-muted-foreground">{t("demonstration")}</figcaption>
+      </figure>
+    </section>
+    <div className="border-y border-deep/10 bg-secondary/40"><div className="page-width grid grid-cols-2 gap-y-4 py-5 text-xs sm:grid-cols-4">{(["discover","learn","apply","transform"] as const).map((k,i)=><div key={k} className="flex items-center justify-center gap-4"><span className="font-mono text-[10px] text-primary">0{i+1}</span><span className="font-medium text-deep">{t(k)}</span>{i<3&&<ArrowRight className="hidden size-3 text-primary/50 sm:block rtl:-scale-x-100"/>}</div>)}</div></div>
+    <section id="categories" className="page-width section-space"><SectionHead eyebrow={t("catEyebrow")} title={t("catTitle")}/><CategoryGrid/></section>
+    <section id="featured" className="section-space border-y border-deep/10 bg-secondary/40"><div className="page-width"><SectionHead eyebrow={t("featEyebrow")} title={t("featTitle")}><Link to="/explore" className="text-link shrink-0">{t("seeAll")}<ArrowUpRight className="size-4 rtl:-scale-x-100"/></Link></SectionHead><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{featured.map(p=><PromptCard key={p.id} p={p} fav={fav.has(p.id)} onFav={()=>fav.toggle(p.id)}/>)}</div></div></section>
+    <section className="page-width section-space"><div className="grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr]"><div><p className="eyebrow mb-4">{t("baEyebrow")}</p><h2 className="font-display text-3xl leading-tight text-deep md:text-4xl">{t("baTitle")}</h2><h3 className="mt-6 text-sm font-semibold text-deep">{pick(showcase.title)}</h3><p className="mt-3 text-sm leading-7 text-muted-foreground">{pick(pair.explanation)}</p><div className="mt-5 flex flex-wrap gap-2 text-[10px]"><span className="rounded bg-secondary px-3 py-2 text-deep">{showcase.tool}</span>{skill&&<Link to="/skills/$id" params={{id:skill.id}} className="rounded border border-border px-3 py-2 text-primary">{pick(skill.name)}</Link>}</div><div className="mt-6 rounded-md border border-deep/15 bg-card p-4"><div className="mb-3 flex items-center justify-between gap-2"><span className="eyebrow">{t("promptUsed")}</span><CopyButton text={pair.promptUsed}/></div><p dir="ltr" className="text-start font-mono text-[11px] leading-6">{pair.promptUsed}</p></div><Link to="/prompts/$id" params={{id:showcase.id}} className="text-link mt-5">{t("view")}<ArrowRight className="size-4 rtl:-scale-x-100"/></Link></div><figure><CompareSlider transformation={pair}/><figcaption className="mt-3 flex flex-wrap justify-between gap-2 text-[10px] text-muted-foreground"><span>{t("drag")}</span><span>{t("demonstration")}</span></figcaption></figure></div></section>
+    <section id="skills" className="section-space bg-secondary/60"><div className="page-width"><SectionHead eyebrow={t("skillsEyebrow")} title={t("skillsTitle")}><Link to="/skills" className="text-link">{t("allSkills")}<ArrowUpRight className="size-4 rtl:-scale-x-100"/></Link></SectionHead><div className="grid gap-5 md:grid-cols-3">{skills.slice(0,3).map(s=><SkillCard key={s.id} skill={s}/>)}</div></div></section>
+    <section id="latest" className="page-width section-space"><SectionHead eyebrow={t("latestEyebrow")} title={t("latest")}><Link to="/explore" className="text-link">{t("seeAll")}<ArrowUpRight className="size-4 rtl:-scale-x-100"/></Link></SectionHead><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{latest.map(p=><PromptCard key={p.id} p={p} fav={fav.has(p.id)} onFav={()=>fav.toggle(p.id)}/>)}</div></section>
+    <section id="favorites" className="page-width pb-14"><SectionHead eyebrow={t("favorites")} title={t("favoritesTitle")}><Link to="/favorites" className="text-link">{t("favorites")}<ArrowRight className="size-4 rtl:-scale-x-100"/></Link></SectionHead>{saved.length?<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{saved.slice(0,3).map(p=><PromptCard key={p.id} p={p} fav onFav={()=>fav.toggle(p.id)}/>)}</div>:<p className="rounded-md border border-dashed border-deep/20 p-6 text-sm text-muted-foreground">{t("favEmpty")}</p>}</section>
+    <section className="section-space border-t border-deep/10"><div className="page-width"><SectionHead eyebrow={t("toolsEyebrow")} title={t("toolsTitle")}/><div className="grid grid-cols-2 gap-3 md:grid-cols-4">{tools.map(tool=><Link key={tool.name} to="/explore" search={{tool:tool.name}} className="group flex items-start justify-between gap-2 rounded-md border border-deep/10 bg-card p-5 hover:border-primary"><div><h3 dir="ltr" className="text-start text-base font-semibold text-deep">{tool.name}</h3><p className="mt-2 text-[11px] text-muted-foreground">{pick(tool.use)}</p></div><ArrowUpRight className="size-4 shrink-0 text-primary rtl:-scale-x-100"/></Link>)}</div><p className="mt-4 text-[10px] text-muted-foreground">{t("toolsNote")}</p></div></section>
+  </main>;
 }
