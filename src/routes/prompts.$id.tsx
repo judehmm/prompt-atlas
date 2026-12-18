@@ -18,7 +18,7 @@ export const Route = createFileRoute("/prompts/$id")({
       ? pageMeta(loaderData.title.en, loaderData.description.en)
       : {
           meta: [
-            { title: "Prompt not found — Prompt Atlas" },
+            { title: "Prompt not found — Prompt Library" },
             { name: "robots", content: "noindex" },
           ],
         },
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/prompts/$id")({
   errorComponent: ({ error }) => (
     <div className="page-width section-space">
       <p>{error instanceof Error ? error.message : "Unable to load prompt"}</p>
-      <Link to="/explore">Prompt Atlas</Link>
+      <Link to="/explore">Prompt Library</Link>
     </div>
   ),
   component: PromptDetail,

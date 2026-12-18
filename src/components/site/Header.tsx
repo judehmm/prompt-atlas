@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Search, ArrowUpRight, Compass } from "lucide-react";
+import { Menu, X, Search, ArrowUpRight } from "lucide-react";
 import { useI18n, type Key } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -16,18 +16,17 @@ export function Logo({ inverse = false }: { inverse?: boolean }) {
     <Link
       to="/"
       dir="ltr"
-      aria-label="Prompt Atlas"
+      aria-label="Prompt Library"
       className={cn(
         "inline-flex items-center gap-2.5",
         inverse ? "text-deep-foreground" : "text-deep",
       )}
     >
-      <Compass className="size-[22px] text-primary" strokeWidth={1.7} />
       <span className="font-display text-[22px] font-bold tracking-[-0.06em]">
         prompt<span className="text-accent">.</span>
       </span>
       <span className="border-s border-current/25 ps-2.5 text-[9px] font-semibold tracking-[.18em] uppercase">
-        ATLAS
+        LIBRARY
       </span>
     </Link>
   );
@@ -164,7 +163,7 @@ export function Footer() {
         </div>
       </div>
       <div className="page-width flex flex-wrap justify-between gap-3 border-t border-deep-foreground/15 py-6 text-[11px] text-deep-foreground/60">
-        <span>© 2026 Prompt Atlas</span>
+        <span>© 2026 Prompt Library</span>
         <span>{t("toolsNote")}</span>
       </div>
     </footer>

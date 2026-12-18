@@ -1,9 +1,9 @@
 export function pageMeta(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} — Prompt Atlas` },
+      { title: `${title} — Prompt Library` },
       { name: "description", content: description },
-      { property: "og:title", content: `${title} — Prompt Atlas` },
+      { property: "og:title", content: `${title} — Prompt Library` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -4,13 +4,13 @@ import { Home } from "@/components/site/Home";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Prompt Atlas — Free AI Prompts & Skills in English and Arabic" },
+      { title: "Prompt Library — Free AI Prompts & Skills in English and Arabic" },
       {
         name: "description",
         content:
           "Discover free, high-quality AI prompts for images, video, design, websites, content and business — plus practical step-by-step AI skills.",
       },
-      { property: "og:title", content: "Prompt Atlas — Better Prompts. Better Possibilities." },
+      { property: "og:title", content: "Prompt Library — Better Prompts. Better Possibilities." },
       {
         property: "og:description",
         content: "A free bilingual library of AI prompts and practical skills.",

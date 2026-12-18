@@ -16,7 +16,7 @@ export const Route = createFileRoute("/skills/$id")({
       ? pageMeta(loaderData.name.en, loaderData.learn.en)
       : {
           meta: [
-            { title: "Skill not found — Prompt Atlas" },
+            { title: "Skill not found — Prompt Library" },
             { name: "robots", content: "noindex" },
           ],
         },

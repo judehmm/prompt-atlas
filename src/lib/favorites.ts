@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export function useFavorites() {
   const [ids, setIds] = useState<string[]>([]);
   useEffect(() => {
-    try { setIds(JSON.parse(localStorage.getItem("favorites") ?? "[]") as string[]); } catch { setIds([]); }
+    try { const saved: unknown = JSON.parse(localStorage.getItem("favorites") ?? "[]"); setIds(Array.isArray(saved) ? saved.filter((id): id is string => typeof id === "string") : []); } catch { setIds([]); }
   }, []);
   const toggle = (id: string) =>
     setIds((prev) => {

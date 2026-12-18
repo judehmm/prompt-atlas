@@ -742,10 +742,10 @@ export const countByCategory = (k: CategoryKey) => prompts.filter((p) => p.categ
 export const countByTool = (t: string) => prompts.filter((p) => p.tool === t).length;
 
 export interface PromptFilter {
-  q?: string;
-  category?: string;
-  tool?: string;
-  skill?: string;
+  q?: string | undefined;
+  category?: string | undefined;
+  tool?: string | undefined;
+  skill?: string | undefined;
 }
 export function searchPrompts(f: PromptFilter) {
   const s = f.q?.trim().toLowerCase() ?? "";

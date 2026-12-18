@@ -6,8 +6,8 @@ const dict = {
     en: "Your next idea is one good prompt away",
     ar: "فكرتك التالية تبدأ ببرومبت واحد",
   },
-  heroFirst: { en: "Find your prompt.", ar: "اعثر على برومبتك." },
-  heroSecond: { en: "Make something vivid.", ar: "واصنع شيئًا مميزًا." },
+  heroFirst: { en: "Better Prompts.", ar: "برومبتات أفضل،" },
+  heroSecond: { en: "Better Possibilities.", ar: "وإمكانيات بلا حدود." },
   exploreSkills: { en: "Explore Skills", ar: "استكشف المهارات" },
   promptOfMoment: { en: "A prompt to try now", ar: "برومبت يستحق التجربة" },
   promptPreview: { en: "PROMPT PREVIEW", ar: "لمحة من البرومبت" },
@@ -67,8 +67,8 @@ const dict = {
   },
   aboutTitle: { en: "A better starting point for everyone.", ar: "بداية أفضل للجميع." },
   aboutBody: {
-    en: "Prompt Atlas is a free, bilingual collection of practical prompts and learning guides. Discover an idea, understand the skill behind it, then apply it in your own AI tool. We do not generate images or run prompts for you.",
-    ar: "برومبت أطلس مجموعة مجانية ثنائية اللغة من البرومبتات العملية وأدلة التعلّم. اكتشف فكرة وافهم المهارة وراءها ثم طبّقها في أداة الذكاء الاصطناعي الخاصة بك. لا نُنشئ الصور ولا ننفّذ البرومبتات نيابةً عنك.",
+    en: "Prompt Library is a free, bilingual collection of practical prompts and learning guides. Discover an idea, understand the skill behind it, then apply it in your own AI tool. We do not generate images or run prompts for you.",
+    ar: "مكتبة البرومبتات مجموعة مجانية ثنائية اللغة من البرومبتات العملية وأدلة التعلّم. اكتشف فكرة وافهم المهارة وراءها ثم طبّقها في أداة الذكاء الاصطناعي الخاصة بك. لا نُنشئ الصور ولا ننفّذ البرومبتات نيابةً عنك.",
   },
   contactTitle: { en: "Let\u2019s keep the conversation open.", ar: "لنُبقِ باب الحوار مفتوحًا." },
   contactPending: {
@@ -114,8 +114,8 @@ const dict = {
     ar: "برومبتات أفضل، وإمكانيات بلا حدود.",
   },
   heroSub: {
-    en: "Copy-ready prompts for images, video, design, work and wild ideas. Pick a starting point, make it yours, and see where it takes you.",
-    ar: "برومبتات جاهزة للصور والفيديو والتصميم والعمل وأفكارك المجنونة. اختر نقطة البداية، أضف لمستك، وانطلق.",
+    en: "Discover powerful AI prompts, master creative skills, and transform your ideas into extraordinary results.",
+    ar: "اكتشف برومبتات الذكاء الاصطناعي، وتعلّم مهارات إبداعية، وحوّل أفكارك إلى نتائج مميزة.",
   },
   searchPh: {
     en: "Search prompts, e.g. product photo, landing page…",

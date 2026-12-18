@@ -17,6 +17,7 @@ export function Home() {
     prompts.find((prompt) => prompt.featured && prompt.transformation) ??
     searchPrompts({})[0] ??
     prompts[0];
+  if (!spotlight) return <main id="main" className="page-width section-space"><p>{t("noResults")}</p></main>;
   const spotlightCategory = categories.find((category) => category.key === spotlight.category);
   const pair = spotlight.transformation;
   const skill = getSkill(spotlight.skill);
@@ -72,6 +73,7 @@ export function Home() {
               <ArrowRight className="size-4 rtl:-scale-x-100" />
             </button>
           </form>
+          <div className="mt-5 flex flex-wrap gap-3"><Link to="/explore" className="btn-primary">{t("exploreLib")}<ArrowUpRight className="size-4 rtl:-scale-x-100"/></Link><Link to="/skills" className="btn-outline">{t("exploreSkills")}<ArrowRight className="size-4 rtl:-scale-x-100"/></Link></div>
           <div className="mt-5 flex flex-wrap gap-2">
             {quickCategories.map((category) => (
               <Link
@@ -108,11 +110,12 @@ export function Home() {
                 loading="eager"
               />
             </Link>
+            {pair && <figure className="hero-original"><img src={pair.before} alt={t("initial")} width={960} height={720} loading="eager"/><figcaption>{t("initial")}</figcaption></figure>}
             <div className="hero-spotlight-ribbon">
               <span className="hero-spotlight-sparkle">
                 <Sparkles className="size-4" />
               </span>
-              <span>{t("promptOfMoment")}</span>
+              <span>{t("demonstration")}</span>
               <span className="hero-spotlight-tool" dir="ltr">
                 {spotlight.tool}
               </span>

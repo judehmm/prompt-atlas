@@ -72,12 +72,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Prompt Atlas" },
+      { title: "Prompt Library" },
       {
         name: "description",
         content: "A free bilingual library of AI prompts and practical AI skills.",
       },
-      { property: "og:title", content: "Prompt Atlas" },
+      { property: "og:title", content: "Prompt Library" },
       {
         property: "og:description",
         content: "A free bilingual library of AI prompts and practical AI skills.",
